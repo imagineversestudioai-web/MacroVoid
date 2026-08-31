@@ -3,16 +3,8 @@ services:
     name: macrovoid
     runtime: node
     plan: free
-    region: oregon
-    branch: main
-    buildCommand: npm ci && npm run build
-    startCommand: npm start
-    healthCheckPath: /
-    autoDeployTrigger: commit
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npx next start -H 0.0.0.0
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: NODE_VERSION
-        value: 22.16.0
-      - key: HOSTNAME
-        value: 0.0.0.0
+        value: "22"

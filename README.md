@@ -36,20 +36,24 @@ Demo interactions (like, save, comment, community votes) persist in `localStorag
 
 ## Deploy on Render
 
-This is a Next.js web service (not a static export). `render.yaml` is in the repo root.
+This is a **Web Service** (Node), not a static site. Do not choose Static Site.
 
-1. Open [Render → New Blueprint](https://dashboard.render.com/blueprint/new).
-2. Connect GitHub and select `imagineversestudioai-web/MacroVoid`.
-3. Apply the blueprint. Render builds with `npm ci && npm run build` and starts with `npm start`.
+### Blueprint
 
-Or create a **Web Service** by hand:
+1. Open [New Blueprint](https://dashboard.render.com/blueprint/new).
+2. Connect GitHub → `imagineversestudioai-web/MacroVoid`.
+3. Apply.
+
+### If the blueprint screen errors
+
+Skip Blueprint. Create **New → Web Service** from the same repo:
 
 | Setting | Value |
 | --- | --- |
-| Runtime | Node |
+| Language | Node |
 | Branch | `main` |
-| Build command | `npm ci && npm run build` |
-| Start command | `npm start` |
-| Plan | Free (spins down when idle) |
+| Build command | `npm install --include=dev && npm run build` |
+| Start command | `npx next start -H 0.0.0.0` |
+| Instance | Free |
 
-No secrets are required for the current demo. Render sets `PORT`; Next.js binds to it automatically.
+Leave environment variables empty except optional `NODE_VERSION=22`. Do **not** set `NODE_ENV=production` in the dashboard — Render already sets it at runtime. Setting it at build time drops TypeScript/Tailwind and the build fails.
